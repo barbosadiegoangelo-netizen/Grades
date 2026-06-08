@@ -1,0 +1,50 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "cppbuild",
+			"label": "C/C++: gcc arquivo de build ativo",
+			"command": "/usr/bin/gcc",
+			"args": [
+				"-fdiagnostics-color=always",
+				"-g",
+				"${file}",
+				"-o",
+				"${fileDirname}/${fileBasenameNoExtension}"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"detail": "compilador: /usr/bin/gcc"
+		},
+		{
+			"label": "build-c-project",
+			"type": "shell",
+			"command": "gcc",
+			"args": [
+				"-g",
+				"-I",
+				".",
+				"main/*.c",
+				"data/*.c",
+				"grade/*.c",
+				"grade/control/*.c",
+				"note/*.c",
+				"-o",
+				"${workspaceFolder}/programa"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": ["$gcc"]
+		}
+	]
+}
